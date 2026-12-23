@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="468" viewBox="0 0 880 468" role="img" aria-label="Light BladeView animation. A resource blade opens its detail blade, then opens configuration in a third blade.">
+ <title>BladeView — Light theme animated workflow</title>
+ <desc>Demonstrates BladeView navigation: choose storefront-web, open resource details, then open Configuration. This SVG is an animated illustration; use index.html for an interactive demo.</desc>
+ <style>
+ text{font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+ .detail{animation:detail 12s ease-in-out infinite;transform-origin:575px 250px}
+ .settings{animation:settings 12s ease-in-out infinite;transform-origin:733px 250px}
+ .resource-highlight{animation:highlight 12s linear infinite}
+ .setting-highlight{animation:settingsHighlight 12s linear infinite}
+ .pulse{animation:pulse 12s linear infinite}
+ .progress{animation:progress 12s linear infinite}
+ @keyframes detail{0%,18%{opacity:0;transform:translateX(55px)}26%,92%{opacity:1;transform:translateX(0)}98%,100%{opacity:0;transform:translateX(55px)}}
+ @keyframes settings{0%,52%{opacity:0;transform:translateX(55px)}60%,92%{opacity:1;transform:translateX(0)}98%,100%{opacity:0;transform:translateX(55px)}}
+ @keyframes highlight{0%,15%,98%,100%{opacity:0}19%,88%{opacity:1}}
+ @keyframes settingsHighlight{0%,49%,98%,100%{opacity:0}53%,88%{opacity:1}}
+ @keyframes pulse{0%,18%,96%,100%{opacity:.35}20%,91%{opacity:1}}
+ @keyframes progress{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+ @media(prefers-reduced-motion:reduce){.detail,.settings,.resource-highlight,.setting-highlight,.pulse,.progress{animation:none!important}.detail,.settings{opacity:1}.resource-highlight,.setting-highlight{opacity:.7}.progress{transform:scaleX(1)}}
+ </style>
+ <rect width="880" height="468" rx="12" fill="#ffffff"/>
+ <rect x=".5" y=".5" width="879" height="467" rx="11.5" fill="none" stroke="#e5e5e5"/>
+ <rect x="24" y="22" width="24" height="4" rx="1" fill="#e9c72b"/>
+ <text x="58" y="28" fill="#737373" font-size="10" font-family="monospace" letter-spacing="1.3">DEVLOG / WEB COMPONENTS</text>
+ <text x="24" y="70" fill="#151515" font-size="31" font-weight="400" letter-spacing="-1.8">Explore more. Keep your place.</text>
+ <rect x="737" y="42" width="116" height="28" rx="3" fill="#111111"/>
+ <text x="795" y="60" text-anchor="middle" font-size="11" fill="#ffffff">Light mode</text>
+ <rect x="24" y="92" width="832" height="328" rx="3" fill="#fafafa" stroke="#e5e5e5"/>
+ <rect x="24" y="92" width="832" height="38" fill="#fafafa"/>
+ <rect x="35" y="109" width="6" height="6" rx="1" fill="#e9c72b"/>
+ <rect x="45" y="109" width="6" height="6" rx="1" fill="#e9c72b" opacity=".45"/>
+ <rect x="55" y="109" width="6" height="6" rx="1" fill="#e9c72b" opacity=".2"/>
+ <text x="78" y="114" fill="#737373" font-size="10" font-family="monospace">Home / All resources / storefront-web / Configuration</text>
+ <text x="839" y="114" text-anchor="end" font-size="10" fill="#737373" font-family="monospace">normal · 3 active</text>
+ <path d="M24 130h832" stroke="#e5e5e5" stroke-width="1"/>
+ <rect x="24" y="130" width="266" height="290" rx="2" fill="#ffffff" stroke="#e5e5e5"/><text x="42" y="153" fill="#737373" font-size="9" letter-spacing="1.5" font-family="monospace">BLADE / ITEM</text><rect x="243" y="149" width="24" height="4" rx="1" fill="#e9c72b"/><g fill="none" stroke="#151515" stroke-width="1.4" stroke-linejoin="round" transform="translate(42 172)"><path d="M12 1L23 7v14l-11 6L1 21V7Z"/><path d="M1 7l11 7 11-7M12 14v13M1 21l11-7 11 7"/></g><text x="80" y="193" font-size="20" font-weight="450" letter-spacing="-.7" fill="#151515">All resources</text><path d="M24 211h266" stroke="#e5e5e5" stroke-width="1"/>
+ <text x="39" y="229" fill="#737373" font-size="9" font-family="monospace" letter-spacing="1">WORKSPACE / 05 ITEMS</text>
+ <g><rect class="resource-highlight" x="30" y="223" width="242" height="39" fill="#f0f0f0" opacity="0"/><text x="38" y="245" font-size="12" fill="#151515" font-weight="500">storefront-web</text><text x="204" y="245" font-size="9" text-anchor="end" fill="#737373">App Service</text><path d="M243 241h15m-6-6 6 6-6 6" fill="none" stroke="#151515" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 262h242" stroke="#e5e5e5" stroke-width="1"/></g><g><rect class="" x="30" y="265" width="242" height="39" fill="#f0f0f0" opacity="0"/><text x="38" y="287" font-size="12" fill="#151515" font-weight="500">orders-db</text><text x="204" y="287" font-size="9" text-anchor="end" fill="#737373">SQL Database</text><path d="M243 283h15m-6-6 6 6-6 6" fill="none" stroke="#151515" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 304h242" stroke="#e5e5e5" stroke-width="1"/></g><g><rect class="" x="30" y="307" width="242" height="39" fill="#f0f0f0" opacity="0"/><text x="38" y="329" font-size="12" fill="#151515" font-weight="500">media-store</text><text x="204" y="329" font-size="9" text-anchor="end" fill="#737373">Storage</text><path d="M243 325h15m-6-6 6 6-6 6" fill="none" stroke="#151515" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 346h242" stroke="#e5e5e5" stroke-width="1"/></g><g><rect class="" x="30" y="349" width="242" height="39" fill="#f0f0f0" opacity="0"/><text x="38" y="371" font-size="12" fill="#151515" font-weight="500">invoice-fn</text><text x="204" y="371" font-size="9" text-anchor="end" fill="#737373">Function App</text><path d="M243 367h15m-6-6 6 6-6 6" fill="none" stroke="#151515" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 388h242" stroke="#e5e5e5" stroke-width="1"/></g><g><rect class="" x="30" y="391" width="242" height="39" fill="#f0f0f0" opacity="0"/><text x="38" y="413" font-size="12" fill="#151515" font-weight="500">edge-cdn</text><text x="204" y="413" font-size="9" text-anchor="end" fill="#737373">CDN Profile</text><path d="M243 409h15m-6-6 6 6-6 6" fill="none" stroke="#151515" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 430h242" stroke="#e5e5e5" stroke-width="1"/></g>
+ <g class="detail">
+ <rect x="298" y="130" width="273" height="290" rx="2" fill="#ffffff" stroke="#e5e5e5"/><text x="316" y="153" fill="#737373" font-size="9" letter-spacing="1.5" font-family="monospace">BLADE / ITEM</text><rect x="524" y="149" width="24" height="4" rx="1" fill="#e9c72b"/><g fill="none" stroke="#151515" stroke-width="1.4" stroke-linejoin="round" transform="translate(316 172)"><path d="M12 1L23 7v14l-11 6L1 21V7Z"/><path d="M1 7l11 7 11-7M12 14v13M1 21l11-7 11 7"/></g><text x="354" y="193" font-size="20" font-weight="450" letter-spacing="-.7" fill="#151515">storefront-web</text><path d="M298 211h273" stroke="#e5e5e5" stroke-width="1"/>
+ <text x="315" y="236" fill="#737373" font-size="9" font-family="monospace">01 / ESSENTIALS</text>
+ <text x="315" y="265" fill="#737373" font-size="11">Status</text><circle cx="393" cy="261" r="4" fill="#428c65"/><text x="405" y="265" fill="#151515" font-size="11">Running</text>
+ <text x="315" y="291" fill="#737373" font-size="11">Type</text><text x="393" y="291" fill="#151515" font-size="11">App Service</text>
+ <text x="315" y="317" fill="#737373" font-size="11">Region</text><text x="393" y="317" fill="#151515" font-size="11">West Europe</text>
+ <text x="315" y="351" fill="#737373" font-size="9" font-family="monospace">02 / MANAGE</text>
+ <rect class="setting-highlight" x="311" y="357" width="247" height="39" fill="#f0f0f0" opacity="0"/>
+ <text x="317" y="380" fill="#151515" font-size="12">Configuration</text><path d="M534 376h15m-6-6 6 6-6 6" fill="none" stroke="#151515" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M312 397h245" stroke="#e5e5e5" stroke-width="1"/>
+ </g>
+ <g class="settings">
+ <rect x="579" y="130" width="269" height="290" rx="2" fill="#ffffff" stroke="#e5e5e5"/><text x="597" y="153" fill="#737373" font-size="9" letter-spacing="1.5" font-family="monospace">BLADE / ITEM</text><rect x="801" y="149" width="24" height="4" rx="1" fill="#e9c72b"/><g fill="none" stroke="#151515" stroke-width="1.4" stroke-linejoin="round" transform="translate(597 172)"><path d="M12 1L23 7v14l-11 6L1 21V7Z"/><path d="M1 7l11 7 11-7M12 14v13M1 21l11-7 11 7"/></g><text x="635" y="193" font-size="20" font-weight="450" letter-spacing="-.7" fill="#151515">Configuration</text><path d="M579 211h269" stroke="#e5e5e5" stroke-width="1"/>
+ <text x="596" y="236" fill="#737373" font-size="9" font-family="monospace">APP SETTINGS / STOREFRONT-WEB</text>
+ <text x="597" y="267" fill="#151515" font-size="12">Always on</text><rect x="790" y="254" width="37" height="20" rx="10" fill="#151515"/><circle cx="817" cy="264" r="7.5" fill="#ffffff"/><path d="M597 280h230" stroke="#e5e5e5" stroke-width="1"/><text x="597" y="306" fill="#151515" font-size="12">HTTPS only</text><rect x="790" y="293" width="37" height="20" rx="10" fill="#151515"/><circle cx="817" cy="303" r="7.5" fill="#ffffff"/><path d="M597 319h230" stroke="#e5e5e5" stroke-width="1"/><text x="597" y="345" fill="#151515" font-size="12">Autoscale</text><rect x="790" y="332" width="37" height="20" rx="10" fill="#eaeaea"/><circle cx="800" cy="342" r="7.5" fill="#737373"/><path d="M597 358h230" stroke="#e5e5e5" stroke-width="1"/><text x="597" y="384" fill="#151515" font-size="12">Diagnostics logging</text><rect x="790" y="371" width="37" height="20" rx="10" fill="#151515"/><circle cx="817" cy="381" r="7.5" fill="#ffffff"/><path d="M597 397h230" stroke="#e5e5e5" stroke-width="1"/>
+ </g>
+ <text x="25" y="448" fill="#737373" font-size="10" letter-spacing=".5" font-family="monospace">BLADEVIEW / BLADEITEM · OPEN → DRILL DOWN → CONFIGURE</text>
+ <rect x="615" y="442" width="239" height="2" rx="1" fill="#e5e5e5"/>
+ <rect class="progress" x="615" y="442" width="239" height="2" rx="1" fill="#e9c72b" style="transform-origin:615px 443px"/>
+ </svg>

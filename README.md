@@ -2,6 +2,16 @@
 
 A web version of the **BladeView** control from the [UWP Community Toolkit](https://github.com/hawkerm/UWPCommunityToolkit/blob/master/docs/controls/BladeView.md). It is built as two dependency-free custom elements, `<blade-view>` and `<blade-item>`, and shown on an interactive hero page.
 
+## Animated preview
+
+The walkthroughs show a working **BladeView** concept: select a resource, open its `<blade-item>`, then drill down into Configuration while retaining the earlier blades. The animations loop automatically; for actual interaction, open [the demo](./index.html).
+
+| Light — predominantly white | Dark — predominantly black |
+|:--:|:--:|
+| ![BladeView Light theme animated walkthrough](./assets/bladeview-light.svg) | ![BladeView Dark theme animated walkthrough](./assets/bladeview-dark.svg) |
+
+The yellow signature dash, geometric line icons, single-line list rows, forward arrows, and progressive blades match the sample design. These are animated SVG illustrations of the behavior rather than executable components inside GitHub's README.
+
 ## Usage
 
 ```html
