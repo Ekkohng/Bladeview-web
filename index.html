@@ -162,6 +162,7 @@
     .controls{gap:10px 14px}
   }
 </style>
+<link rel="stylesheet" href="./bladeview-theme.css">
 </head>
 <body>
 
@@ -177,14 +178,15 @@
 
     <div class="copy">
       <span class="eyebrow"><b>Port</b> UWP Community Toolkit · BladeView → Web Components</span>
-      <h1>Dive deeper.<br><span class="grad">Never lose your place.</span></h1>
-      <p class="lede">BladeView stacks detail panels side by side, the way a cloud portal does. Each drill-down opens a new blade to the right, so the screens you came from stay in view. Here it is as two dependency-free custom elements.</p>
+      <h1>Explore more.<br><span class="grad">Keep your place.</span></h1>
+      <div class="copy-side"><p class="lede">A minimal, modern workspace for exploring information. Open a new blade to the right without losing the context behind it. Two dependency-free web components.</p>
       <div class="ctas">
         <button class="btn primary" id="ctaOpen">Open a blade →</button>
         <a class="btn" href="#markup">View the markup</a>
-      </div>
+      </div></div>
     </div>
 
+    <div class="board-label"><span><span class="signal"></span>REFERENCE · INTERACTIVE COMPONENTS</span><span>01 / BLADEVIEW</span></div>
     <div class="frame" id="demo">
       <div class="chrome">
         <span class="dots"><i></i><i></i><i></i></span>
@@ -280,7 +282,7 @@ bladeView.addEventListener(<span class="va">'blade-opened'</span>, e =&gt; …);
   </div>
 </section>
 
-<footer>A web take on the BladeView control from the <a href="https://github.com/hawkerm/UWPCommunityToolkit/blob/master/docs/controls/BladeView.md">UWP Community Toolkit</a>. The demo data is made up.</footer>
+<footer><div class="footer-label">BLADEVIEW · WEB COMPONENTS</div>A web take on the BladeView control from the <a href="https://github.com/hawkerm/UWPCommunityToolkit/blob/master/docs/controls/BladeView.md">UWP Community Toolkit</a>. The demo data is made up.</footer>
 
 <script>
 /* =====================================================================
@@ -656,5 +658,6 @@ $('reset').addEventListener('click', () => {
 
 sync();
 </script>
+<script src="./bladeview-theme.js"></script>
 </body>
 </html>
