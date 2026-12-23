@@ -40,11 +40,15 @@
  .strip{background:var(--blade-bg);color:var(--blade-fg);border-right:1px solid var(--blade-border)}
  .strip:hover{background:var(--bg2)}
  .vtitle,.strip svg{color:var(--blade-fg)!important}
+ .blade-line-icon{width:25px;height:30px;flex:none;align-self:flex-end;margin:0 4px 1px 0;color:var(--blade-fg);opacity:.9}
  :host([collapsed]){border:0!important;border-right:1px solid var(--blade-border)!important}
 `;
+ const lineIcon = `<svg class="blade-line-icon" viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M18 1.5 34 10.5v21L18 40.5 2 31.5v-21Z"/><path d="M2 10.5 18 20 34 10.5M18 20v20.5M2 31.5 18 22l16 9.5M10 6v14m16-14v14"/></svg>`;
  function styleBlade(el){
    if(!el.shadowRoot||el.shadowRoot.querySelector('[data-board-theme]'))return;
    const sheet=document.createElement('style');sheet.dataset.boardTheme='';sheet.textContent=style;el.shadowRoot.appendChild(sheet);
+   const title=el.shadowRoot.querySelector('.bar .title');
+   if(title && !el.shadowRoot.querySelector('.blade-line-icon')) title.insertAdjacentHTML('beforebegin',lineIcon);
  }
  document.querySelectorAll('blade-item').forEach(styleBlade);
  new MutationObserver(records=>{
