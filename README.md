@@ -4,7 +4,7 @@ A web version of the **BladeView** control from the [UWP Community Toolkit](http
 
 [Test BladeView on GitHub Pages](https://ekkohng.github.io/Bladeview-web/#demo)
 
-On desktop, select **Notifications** to see an item open expanded. Use the four-corner icon to restore its width. Close and reopen it to try the default again. Switch between Light, Dark and System to see the textile-inspired sunburst in the free space beside the blades.
+Open **Settings** on desktop to choose **Normal** or **Full Screen** for each blade. Try changing the RF board to Full Screen, then uncheck **Show All resources** to give the board more room. Check it again to bring back the primary blade with its selection intact. Switch themes to see the abstract woven diamonds in the uncovered space.
 
 ## Animated preview
 
@@ -19,8 +19,8 @@ The yellow signature dash, geometric line icons, single-line list rows, forward 
 ## Usage
 
 ```html
-<blade-view blade-mode="normal" auto-collapse-count-threshold="3">
-  <blade-item header="Overview" width="320" is-open>Main detail content</blade-item>
+<blade-view auto-collapse-count-threshold="3">
+  <blade-item primary header="Overview" width="320" is-open>Main detail content</blade-item>
   <blade-item header="Details" blade-mode="fullscreen">Secondary detail content</blade-item>
 </blade-view>
 ```
@@ -35,12 +35,17 @@ bladeView.addEventListener('blade-opened', e => console.log(e.target.header));
 
 Set `blade-mode="fullscreen"` on a Blade Item or set its `.bladeMode` property. The item keeps its configured width as a base and grows into the remaining space. Multiple expanded items split the extra space equally. The view stays in place. When space runs out, normal scrolling and auto-collapse still apply.
 
-An item inherits the view’s mode unless it declares its own. The title-bar toggle lasts until close. On detected mobile and foldable devices the button is hidden and all items keep their regular widths. Browsers can mask device type, so hosts with native device information can add `disable-fullscreen` to the view.
+Set the initial mode on each item. The demo keeps Settings choices when you close and reopen a blade until you reset or reload the page. Notifications defaults to Full Screen. Secondary blades retain Close and can still collapse automatically at the configured threshold.
+
+Mark the main item with `primary`. It stays open, ignores Escape and close requests, and is exempt from automatic collapse. Hiding it on desktop preserves the item and its state.
+
+On detected mobile and foldable devices, Settings is hidden, the primary blade remains available and each item uses its regular width. Hosts with additional device information can set `disable-fullscreen` on the view to enforce the same behaviour.
 
 ## Property map
 
 | UWP | HTML | Notes |
 |---|---|---|
+| Primary blade | `primary` | Stays open and expanded |
 | `BladeMode` | `blade-mode` | `normal` · `fullscreen` |
 | `AutoCollapseCountThreshold` | `auto-collapse-count-threshold` | Collapses earlier blades when exceeded |
 | `Header` | `header` | Title bar text |

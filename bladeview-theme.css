@@ -213,3 +213,25 @@ blade-view{
 blade-view:not(:has(blade-item[is-open]))::before{
   background:var(--blade-bg);color:var(--fg);padding:12px 18px;text-align:center;
 }
+
+#settingsButton:not([hidden]){
+  display:inline-flex;align-items:center;gap:7px;font:500 13px var(--sans);
+  padding:7px 10px;background:var(--blade);color:var(--fg);border:1px solid var(--border2);cursor:pointer;
+}
+#settings{
+  margin:auto;width:min(420px,92vw);max-height:85dvh;padding:26px;
+  background:var(--blade);color:var(--fg);border:1px solid var(--border2);text-align:left;
+}
+#settings::backdrop{background:rgb(0 0 0 / .4)}
+#settings h2{font:500 30px/1.2 var(--sans);letter-spacing:-.05em;margin:0 0 18px}
+#settings h2::before{content:"";display:block;width:32px;height:5px;background:var(--signal);margin-bottom:14px}
+#settings h3{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
+#settings label{display:flex;gap:10px;align-items:center;font:400 15px var(--sans);overflow-wrap:anywhere}
+#settings input{width:17px;height:17px;accent-color:var(--fg)}
+#modeList label{padding:11px 0;border-top:1px solid var(--border);justify-content:space-between}
+#settings select{font:400 14px var(--sans);color:var(--fg);background:var(--bg2);border:1px solid var(--border2);padding:8px;cursor:pointer}
+#settings form{text-align:right;margin-top:16px}
+#settings button{font:500 14px var(--sans);color:var(--bg);background:var(--fg);padding:11px 26px;border:none;cursor:pointer}
+blade-view:has([primary-hidden]):not(:has(blade-item[is-open]:not([primary-hidden])))::before{
+  content:"Show All resources in Settings or open another blade.";margin:auto;background:var(--blade-bg);color:var(--fg);padding:12px 18px;
+}
