@@ -200,3 +200,16 @@ pre.json .k,pre.code .tg,td:first-child code{color:var(--fg)}
 .rf-spec{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding-top:12px;color:var(--muted);font:500 9px var(--mono);letter-spacing:.04em}
 .rf-caption{font:400 11px/1.6 var(--sans);color:var(--muted);margin:10px 0 0}
 @media(max-width:560px){.rf-product-image{min-height:235px}.rf-board-art{max-height:265px}.footer-signature{padding:20px 0}}
+
+/* Keep the textile motif on the exposed canvas, behind opaque blade items. */
+blade-view{
+  gap:0;
+  background: #faf8f2 url("./assets/solar-weave.svg") right center / auto 100% no-repeat;
+}
+[data-theme="dark"] blade-view{
+  background-color:#161411;
+  background-blend-mode:screen;
+}
+blade-view:not(:has(blade-item[is-open]))::before{
+  background:var(--blade-bg);color:var(--fg);padding:12px 18px;text-align:center;
+}

@@ -2,9 +2,13 @@
 
 A web version of the **BladeView** control from the [UWP Community Toolkit](https://github.com/hawkerm/UWPCommunityToolkit/blob/master/docs/controls/BladeView.md). It is built as two dependency-free custom elements, `<blade-view>` and `<blade-item>`, and shown on an interactive hero page.
 
+[Test BladeView on GitHub Pages](https://ekkohng.github.io/Bladeview-web/#demo)
+
+On desktop, select **Notifications** to see an item open expanded. Use the four-corner icon to restore its width. Close and reopen it to try the default again. Switch between Light, Dark and System to see the textile-inspired sunburst in the free space beside the blades.
+
 ## Animated preview
 
-The walkthroughs show a working **BladeView** concept: select a resource, open its `<blade-item>`, then drill down into Configuration while retaining the earlier blades. The animations loop automatically; for actual interaction, open [the demo](./index.html).
+The walkthroughs show a working **BladeView** concept: select a resource, open its `<blade-item>`, then drill down into Configuration while retaining the earlier blades. The animations loop automatically; for actual interaction, open [the demo](https://ekkohng.github.io/Bladeview-web/#demo).
 
 | Light — predominantly white | Dark — predominantly black |
 |:--:|:--:|
@@ -17,7 +21,7 @@ The yellow signature dash, geometric line icons, single-line list rows, forward 
 ```html
 <blade-view blade-mode="normal" auto-collapse-count-threshold="3">
   <blade-item header="Overview" width="320" is-open>Main detail content</blade-item>
-  <blade-item header="Details">Secondary detail content</blade-item>
+  <blade-item header="Details" blade-mode="fullscreen">Secondary detail content</blade-item>
 </blade-view>
 ```
 
@@ -26,6 +30,12 @@ bladeView.open(newBlade, fromBlade); // drill down: closes transient blades open
 details.isOpen = true;               // or toggle the is-open attribute
 bladeView.addEventListener('blade-opened', e => console.log(e.target.header));
 ```
+
+## Full Screen
+
+Set `blade-mode="fullscreen"` on a Blade Item or set its `.bladeMode` property. The item keeps its configured width as a base and grows into the remaining space. Multiple expanded items split the extra space equally. The view stays in place. When space runs out, normal scrolling and auto-collapse still apply.
+
+An item inherits the view’s mode unless it declares its own. The title-bar toggle lasts until close. On detected mobile and foldable devices the button is hidden and all items keep their regular widths. Browsers can mask device type, so hosts with native device information can add `disable-fullscreen` to the view.
 
 ## Property map
 

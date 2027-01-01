@@ -91,8 +91,6 @@
     scrollbar-width:thin;scrollbar-color:#2e3b57 transparent}
   blade-view::-webkit-scrollbar{height:8px}
   blade-view::-webkit-scrollbar-thumb{background:#2e3b57;border-radius:8px}
-  blade-view[blade-mode="fullscreen"]{scroll-snap-type:x mandatory}
-  blade-view[blade-mode="fullscreen"]>blade-item{scroll-snap-align:start}
   blade-view:not(:has(blade-item[is-open]))::before{content:"No open blades — use the toggles above to open one.";margin:auto;color:var(--dim);font-size:14px}
   blade-item{box-shadow:12px 0 30px -18px rgba(0,0,0,.7)}
 
@@ -194,12 +192,6 @@
         <span class="count" id="count"></span>
       </div>
       <div class="controls">
-        <div class="ctl">BladeMode
-          <span class="seg" id="modeSeg">
-            <button aria-pressed="true" data-mode="normal">Normal</button>
-            <button aria-pressed="false" data-mode="fullscreen">Fullscreen</button>
-          </span>
-        </div>
         <div class="ctl">AutoCollapseCountThreshold
           <span class="stepper"><button id="thMinus" aria-label="Decrease">−</button><output id="thOut">3</output><button id="thPlus" aria-label="Increase">+</button></span>
         </div>
@@ -220,11 +212,11 @@
             <div class="list" id="resList"></div>
           </blade-item>
 
-          <blade-item id="bNotify" header="Notifications" width="300">
+          <blade-item id="bNotify" blade-mode="fullscreen" header="Notifications" width="300">
             <div class="notif"><span class="dot ok" style="margin-top:6px"></span><div><b>Deployment succeeded</b>storefront-web · 2 min ago</div></div>
             <div class="notif"><span class="dot warn" style="margin-top:6px"></span><div><b>High DTU usage</b>orders-db crossed 80% · 14 min ago</div></div>
             <div class="notif"><span class="dot bad" style="margin-top:6px"></span><div><b>Function stopped</b>invoice-fn was stopped manually · 1 h ago</div></div>
-            <p class="note" style="margin-top:16px">This blade is toggled with the <code>is-open</code> attribute, like binding <code>IsOpen</code> to a ToggleButton in XAML. It stays where it sits in the markup.</p>
+            <p class="note" style="margin-top:16px">Notifications opens in Full Screen on desktop. Use the corner icon to restore its normal width. Close the RF board to free up more space.</p>
           </blade-item>
 
           <blade-item id="bTip" header="Tip" width="280" title-bar-visibility="collapsed">
@@ -278,7 +270,7 @@
     Main detail content
   <span class="tg">&lt;/blade-item&gt;</span>
 
-  <span class="tg">&lt;blade-item</span> <span class="at">header</span>=<span class="va">"Details"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;blade-item</span> <span class="at">header</span>=<span class="va">"Details"</span> <span class="at">blade-mode</span>=<span class="va">"fullscreen"</span><span class="tg">&gt;</span>
     Secondary detail content
   <span class="tg">&lt;/blade-item&gt;</span>
 
@@ -296,7 +288,7 @@ bladeView.addEventListener(<span class="va">'blade-opened'</span>, e =&gt; …);
       <table>
         <thead><tr><th>UWP</th><th>HTML</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td><code>BladeMode</code></td><td><code>blade-mode</code></td><td>normal · fullscreen</td></tr>
+          <tr><td><code>BladeMode</code></td><td><code>blade-mode</code></td><td>normal · fullscreen (desktop item)</td></tr>
           <tr><td><code>AutoCollapse…Threshold</code></td><td><code>auto-collapse-count-threshold</code></td><td>Collapses earlier blades when passed</td></tr>
           <tr><td><code>Header</code></td><td><code>header</code></td><td>Title bar text</td></tr>
           <tr><td><code>IsOpen</code></td><td><code>is-open</code></td><td>Attribute or <code>.isOpen</code>, two-way</td></tr>
@@ -324,7 +316,7 @@ bladeTpl.innerHTML = `
     transition:width .26s cubic-bezier(.2,.8,.2,1)}
   :host([is-open]){display:flex;animation:in .34s cubic-bezier(.2,.8,.2,1)}
   @keyframes in{from{opacity:0;transform:translateX(28px)}}
-  :host([fullscreen]){width:100%;max-width:none}
+  :host([fullscreen]:not([collapsed])){flex-grow:1}
   :host([collapsed]){width:46px}
   .bar{display:flex;align-items:center;gap:4px;height:46px;padding:0 6px 0 16px;flex:none;
     border-bottom:1px solid var(--blade-border,#243047);background:rgba(255,255,255,.015)}
@@ -334,7 +326,8 @@ bladeTpl.innerHTML = `
   button:hover{background:rgba(255,255,255,.08);color:var(--blade-fg,#fff)}
   button.close:hover{background:#c42b1c;color:#fff}
   button:focus-visible,.strip:focus-visible{outline:2px solid var(--blade-accent,#4aa3ff);outline-offset:-2px}
-  :host([fullscreen]) .min{display:none}
+  .bar button.expand[hidden]{display:none!important}
+  :host([fullscreen]) .expand path{d:path("M6 1v5H1M10 1v5h5M6 15v-5H1M10 15v-5h5")}
   .body{flex:1;overflow:auto;padding:16px}
   .strip{display:none;flex:1;flex-direction:column;align-items:center;gap:12px;padding-top:12px;cursor:pointer}
   .strip:hover{background:rgba(255,255,255,.04)}
@@ -351,13 +344,15 @@ bladeTpl.innerHTML = `
   <span class="title" part="title"></span>
   <button class="min" title="Minimize" aria-label="Minimize blade">
     <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  <button class="expand" hidden title="Full Screen" aria-label="Full Screen" aria-pressed="false">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5"/></svg></button>
   <button class="close" title="Close" aria-label="Close blade">
     <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.4"/></svg></button>
 </header>
 <div class="body" part="body"><slot></slot></div>`;
 
 class BladeItem extends HTMLElement {
-  static observedAttributes = ['header', 'is-open', 'collapsed', 'width', 'title-bar-visibility'];
+  static observedAttributes = ['header', 'is-open', 'collapsed', 'width', 'title-bar-visibility', 'blade-mode'];
   constructor() {
     super();
     const root = this.attachShadow({ mode: 'open' });
@@ -365,13 +360,39 @@ class BladeItem extends HTMLElement {
     this.$ = s => root.querySelector(s);
     this.$('.close').addEventListener('click', () => (this.isOpen = false));
     this.$('.min').addEventListener('click', () => (this.collapsed = true));
+    this.$('.expand').addEventListener('click', () => {
+      this._override = this.hasAttribute('fullscreen') ? 'normal' : 'fullscreen';
+      this.syncMode();
+    });
     const strip = this.$('.strip');
     strip.addEventListener('click', () => (this.collapsed = false));
     strip.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.collapsed = false; }
     });
   }
-  connectedCallback() { this._ready = true; this.setAttribute('role', 'region'); }
+  connectedCallback() {
+    this._ready = true;
+    this.setAttribute('role', 'region');
+    this.syncMode();
+  }
+  get bladeMode() {
+    return (this.getAttribute('blade-mode') || this.parentElement?.bladeMode || 'normal').toLowerCase();
+  }
+  set bladeMode(value) { this.setAttribute('blade-mode', value); }
+  resetMode() {
+    this._override = null;
+    this.syncMode();
+  }
+  syncMode() {
+    const allowed = !!this.parentElement?.canExpand;
+    const expanded = allowed && this.isOpen && !this.collapsed &&
+      (this._override ?? this.bladeMode) === 'fullscreen';
+    this.toggleAttribute('fullscreen', expanded);
+    const button = this.$('.expand');
+    button.hidden = !allowed;
+    button.title = expanded ? 'Restore width' : 'Full Screen';
+    button.setAttribute('aria-pressed', String(expanded));
+  }
   get header() { return this.getAttribute('header') || ''; }
   set header(v) { this.setAttribute('header', v); }
   get isOpen() { return this.hasAttribute('is-open'); }
@@ -380,6 +401,8 @@ class BladeItem extends HTMLElement {
   set collapsed(v) { this.toggleAttribute('collapsed', !!v); }
   get titleBarVisible() { return (this.getAttribute('title-bar-visibility') || 'visible').toLowerCase() !== 'collapsed'; }
   attributeChangedCallback(name, oldV, newV) {
+    if (name === 'blade-mode' || name === 'is-open') this.resetMode();
+    if (name === 'collapsed') this.syncMode();
     if (name === 'header') {
       this.$('.title').textContent = newV || '';
       this.$('.vtitle').textContent = newV || '';
@@ -401,19 +424,44 @@ class BladeItem extends HTMLElement {
    <blade-view>
    ===================================================================== */
 class BladeView extends HTMLElement {
-  static observedAttributes = ['blade-mode', 'auto-collapse-count-threshold'];
+  static observedAttributes = ['blade-mode', 'auto-collapse-count-threshold', 'disable-fullscreen'];
+  _queries = ['(pointer: coarse)', '(device-posture: folded)',
+    '(horizontal-viewport-segments: 2)', '(vertical-viewport-segments: 2)'].map(q => matchMedia(q));
+  get canExpand() {
+    const mobile = navigator.userAgentData?.mobile || /Android|Mobi|iPhone|iPad|iPod|Fold|Flip|Surface Duo/i.test(navigator.userAgent)
+      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    return !this.hasAttribute('disable-fullscreen') && !mobile &&
+      !this._queries.some(query => query.matches) && navigator.devicePosture?.type !== 'folded' &&
+      !(window.viewport?.segments?.length > 1);
+  }
+  _syncModes = () => this.items.forEach(b => b.syncMode());
+  disconnectedCallback() {
+    this._listeners.abort();
+    this._wired = false;
+  }
   connectedCallback() {
     if (this._wired) return; this._wired = true;
-    this.addEventListener('blade-opened', e => this._onOpened(e.target));
-    this.addEventListener('blade-closed', e => this._onClosed(e.target));
+    this._listeners = new AbortController();
+    const options = { signal: this._listeners.signal };
+    for (const source of [...this._queries, navigator.devicePosture]) {
+      source?.addEventListener('change', this._syncModes, options);
+    }
+    window.addEventListener('resize', this._syncModes, options);
+    this.addEventListener('blade-opened', e => this._onOpened(e.target), options);
+    this.addEventListener('blade-closed', e => this._onClosed(e.target), options);
     this.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
       const last = this.activeBlades.at(-1);
       if (last) { last.isOpen = false; this.focus?.(); }
-    });
+    }, options);
     queueMicrotask(() => this._apply());
   }
-  attributeChangedCallback() { if (this._wired) this._apply(); }
+  attributeChangedCallback(name) {
+    if (!this._wired) return;
+    if (name === 'auto-collapse-count-threshold') this._apply();
+    else if (name === 'blade-mode') this.items.filter(b => !b.hasAttribute('blade-mode')).forEach(b => b.resetMode());
+    else this._syncModes();
+  }
   get items() { return [...this.children].filter(c => c.localName === 'blade-item'); }
   get activeBlades() { return this.items.filter(b => b.isOpen); }
   get bladeMode() { return (this.getAttribute('blade-mode') || 'normal').toLowerCase(); }
@@ -439,22 +487,20 @@ class BladeView extends HTMLElement {
   }
 
   _apply() {
-    const fs = this.bladeMode === 'fullscreen';
-    this.items.forEach(b => { b.toggleAttribute('fullscreen', fs); if (fs) b.collapsed = false; });
+    this._syncModes();
     this._autoCollapse();
     const last = this.activeBlades.at(-1);
     if (last) this._reveal(last);
     this._notify();
   }
   _autoCollapse(keep) {
-    if (this.bladeMode === 'fullscreen') return;
     const counted = this.activeBlades.filter(b => b.titleBarVisible);
     if (counted.length <= this.autoCollapseCountThreshold) return;
     keep = keep || counted.at(-1);
     counted.forEach(b => { if (b !== keep) b.collapsed = true; });
   }
   _onOpened(b) {
-    b.toggleAttribute('fullscreen', this.bladeMode === 'fullscreen');
+    b.syncMode();
     b.collapsed = false;
     this._autoCollapse(b);
     this._reveal(b);
@@ -466,9 +512,7 @@ class BladeView extends HTMLElement {
     this._notify();
   }
   _reveal(b) {
-    const target = () => this.bladeMode === 'fullscreen'
-      ? b.offsetLeft
-      : Math.max(0, b.offsetLeft + b.offsetWidth - this.clientWidth);
+    const target = () => Math.max(0, b.offsetLeft + b.offsetWidth - this.clientWidth);
     requestAnimationFrame(() => requestAnimationFrame(() => this.scrollTo({ left: target(), behavior: 'smooth' })));
     /* widths animate, so correct the position once the transition has settled */
     clearTimeout(this._revealT);
@@ -631,13 +675,6 @@ bv.addEventListener('blade-closed', () => {
 
 $('tipClose').addEventListener('click', () => ($('bTip').isOpen = false));
 
-/* ----- Controls: mode ----- */
-$('modeSeg').addEventListener('click', e => {
-  const btn = e.target.closest('[data-mode]'); if (!btn) return;
-  bv.bladeMode = btn.dataset.mode;
-  $('modeSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
-});
-
 /* ----- Controls: threshold (0 = off) ----- */
 let threshold = 3;
 function setThreshold(n) {
@@ -678,7 +715,8 @@ $('reset').addEventListener('click', () => {
   res.querySelectorAll('[aria-current]').forEach(x => x.removeAttribute('aria-current'));
   setThreshold(3);
   bv.bladeMode = 'normal';
-  $('modeSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === 'normal'));
+  $('bBoard').isOpen = true;
+  bv.items.forEach(item => { item.collapsed = false; item.resetMode(); });
   bv.scrollTo({ left: 0 });
   sync();
 });
